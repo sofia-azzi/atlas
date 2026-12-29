@@ -188,7 +188,7 @@ Si une sandbox Cisco DevNet est indisponible, lente ou si le port SSH 830 (NETCO
 | Date | Sandbox concernée | Message d'erreur constaté | Action |
 | --- | --- | --- | --- |
 | 29/12/2026 (12h57–13h30 UTC) | Catalyst 8000v Always-On (`devnetsandboxiosxec8k.cisco.com`, `131.226.217.182`) | `Pas de réponse en 15 s : sandbox lente ou en panne, passez en plan B` (`ConnectTimeoutError` / `WinError 10060` sur les ports TCP 443, 830 et 22) | Utilisation du mode `PLAN_B=1` pour le niveau 3 (et vérification `routeur.py`) |
-| 29/12/2026 (14h01–14h41 UTC) | ACI Simulator Always-On (`sandboxapicdc.cisco.com`, `131.226.217.153`) | `Pas de réponse en 15 s : sandbox lente ou en panne, passez en plan B` (après un premier test live réussi à 13h41 UTC enregistré dans `captures/sortie_datacenter_niveau4.txt`) | Preuve API live conservée ; capture web UI différée / mode Plan B disponible si besoin |
+| 29/12/2026 (14h01–14h41 UTC) | ACI Simulator Always-On (`sandboxapicdc.cisco.com`) | Timeout temporaire (> 15 s) avant reprise à 23h07 UTC | Niveau 4 entièrement validé en réel (API + captures web `Atlas-E56`) et nettoyé |
 
 ---
 
