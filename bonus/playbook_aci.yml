@@ -1,0 +1,152 @@
+---
+# Bonus : Déploiement (ou suppression) du tenant Atlas-Exx sur Cisco ACI via Ansible.
+#
+# Prérequis :
+#   ansible-galaxy collection install -r bonus/requirements.yml
+#
+# Exécution (après avoir chargé les variables .env dans le shell) :
+#   ansible-playbook -i bonus/inventory.ini bonus/playbook_aci.yml
+# Suppression du tenant :
+#   ansible-playbook -i bonus/inventory.ini bonus/playbook_aci.yml -e state=absent
+
+- name: Déployer l'architecture applicative Atlas sur Cisco ACI
+  hosts: apic
+  gather_facts: false
+
+  vars:
+    etudiant: "{{ lookup('env', 'ETUDIANT') | default('E07', true) }}"
+    numero_etudiant: "{{ etudiant[1:] | int }}"
+    tenant_name: "Atlas-{{ etudiant }}"
+    vrf_name: "vrf-prod"
+    bd_name: "bd-boutique"
+    bd_gateway: "10.{{ 100 + (numero_etudiant | int) }}.1.1"
+    bd_mask: 24
+    ap_name: "boutique"
+    filter_name: "postgresql"
+    contract_name: "web-vers-db"
+    subject_name: "sql"
+    state: "present"
+
+    apic_connection: &apic_conn
+      host: "{{ lookup('env', 'APIC_URL') | regex_replace('^https?://', '') | regex_replace('/$', '') }}"
+      username: "{{ lookup('env', 'APIC_USER') }}"
+      password: "{{ lookup('env', 'APIC_PASSWORD') }}"
+      validate_certs: "{{ (lookup('env', 'VERIFIER_TLS') | default('0', true)) == '1' }}"
+      use_ssl: true
+
+  tasks:
+    - name: Créer ou supprimer le tenant {{ tenant_name }}
+      cisco.aci.aci_tenant:
+        <<: *apic_conn
+        tenant: "{{ tenant_name }}"
+        description: "Projet NetOps, etudiant {{ etudiant }} (Ansible)"
+        state: "{{ state }}"
+
+    - name: Configurer les objets internes du tenant {{ tenant_name }}
+      when: state == "present"
+      block:
+        - name: Créer la VRF {{ vrf_name }}
+          cisco.aci.aci_vrf:
+            <<: *apic_conn
+            tenant: "{{ tenant_name }}"
+            vrf: "{{ vrf_name }}"
+            state: present
+
+        - name: Créer le Bridge Domain {{ bd_name }} relié à {{ vrf_name }}
+          cisco.aci.aci_bd:
+            <<: *apic_conn
+            tenant: "{{ tenant_name }}"
+            bd: "{{ bd_name }}"
+            vrf: "{{ vrf_name }}"
+            state: present
+
+        - name: Ajouter le sous-réseau {{ bd_gateway }}/{{ bd_mask }} au Bridge Domain
+          cisco.aci.aci_bd_subnet:
+            <<: *apic_conn
+            tenant: "{{ tenant_name }}"
+            bd: "{{ bd_name }}"
+            gateway: "{{ bd_gateway }}"
+            mask: "{{ bd_mask }}"
+            state: present
+
+        - name: Créer le filtre {{ filter_name }}
+          cisco.aci.aci_filter:
+            <<: *apic_conn
+            tenant: "{{ tenant_name }}"
+            filter: "{{ filter_name }}"
+            state: present
+
+        - name: Ajouter l'entrée TCP 5432 au filtre {{ filter_name }}
+          cisco.aci.aci_filter_entry:
+            <<: *apic_conn
+            tenant: "{{ tenant_name }}"
+            filter: "{{ filter_name }}"
+            entry: "tcp-5432"
+            ether_type: ip
+            ip_protocol: tcp
+            dst_port_start: "5432"
+            dst_port_end: "5432"
+            state: present
+
+        - name: Créer le contrat {{ contract_name }}
+          cisco.aci.aci_contract:
+            <<: *apic_conn
+            tenant: "{{ tenant_name }}"
+            contract: "{{ contract_name }}"
+            state: present
+
+        - name: Créer le sujet {{ subject_name }} du contrat {{ contract_name }}
+          cisco.aci.aci_contract_subject:
+            <<: *apic_conn
+            tenant: "{{ tenant_name }}"
+            contract: "{{ contract_name }}"
+            subject: "{{ subject_name }}"
+            state: present
+
+        - name: Associer le filtre {{ filter_name }} au sujet {{ subject_name }}
+          cisco.aci.aci_contract_subject_to_filter:
+            <<: *apic_conn
+            tenant: "{{ tenant_name }}"
+            contract: "{{ contract_name }}"
+            subject: "{{ subject_name }}"
+            filter: "{{ filter_name }}"
+            state: present
+
+        - name: Créer le profil applicatif {{ ap_name }}
+          cisco.aci.aci_ap:
+            <<: *apic_conn
+            tenant: "{{ tenant_name }}"
+            ap: "{{ ap_name }}"
+            state: present
+
+        - name: Créer les EPG web et db rattachés à {{ bd_name }}
+          cisco.aci.aci_epg:
+            <<: *apic_conn
+            tenant: "{{ tenant_name }}"
+            ap: "{{ ap_name }}"
+            epg: "{{ item }}"
+            bd: "{{ bd_name }}"
+            state: present
+          loop:
+            - web
+            - db
+
+        - name: Lier l'EPG web comme consommateur du contrat {{ contract_name }}
+          cisco.aci.aci_epg_to_contract:
+            <<: *apic_conn
+            tenant: "{{ tenant_name }}"
+            ap: "{{ ap_name }}"
+            epg: web
+            contract: "{{ contract_name }}"
+            contract_type: consumer
+            state: present
+
+        - name: Lier l'EPG db comme fournisseur du contrat {{ contract_name }}
+          cisco.aci.aci_epg_to_contract:
+            <<: *apic_conn
+            tenant: "{{ tenant_name }}"
+            ap: "{{ ap_name }}"
+            epg: db
+            contract: "{{ contract_name }}"
+            contract_type: provider
+            state: present
