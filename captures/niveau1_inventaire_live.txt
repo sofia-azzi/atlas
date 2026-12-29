@@ -1,0 +1,2 @@
+﻿$ python inventaire.py
+System.Object[]

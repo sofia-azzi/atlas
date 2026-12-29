@@ -1,0 +1,2 @@
+﻿$ python inventaire.py  # avec faux mot de passe dans .env
+401 : identifiants refusés, vérifiez le fichier .env

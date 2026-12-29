@@ -1,8 +1,6 @@
-﻿$ python routeur.py creer
-Loopback107 : déjà présente (HTTP 204, plan B)
+﻿# Sortie niveau 3 en mode Plan B (Catalyst 8000v injoignable le 29/12/2026 - voir README.md)
+$ python routeur.py
+System.Object[]
 
-$ python routeur.py verifier
-Vérification : Loopback107 10.100.7.1/255.255.255.255 « Projet Atlas - etudiant E07 »
-
-$ python routeur.py supprimer
-Loopback107 : supprimée (HTTP 204, plan B)
+# Enchainement creer -> verifier -> supprimer (dans la meme session Plan B) :
+System.Object[]

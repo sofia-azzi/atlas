@@ -18,8 +18,8 @@ Lorsqu'il expire (durée de validité typique d'une heure sur Catalyst Center), 
 
 ### 3. Combien d'équipements compte le campus ? Lesquels sont injoignables ?
 
-- Sur le jeu de données enregistré (mode Plan B) : le campus compte **5 équipements** (`atlas-core-01`, `atlas-acc-01`, `atlas-acc-02`, `atlas-wlc-01`, `atlas-ap-01`), dont **1 équipement injoignable** : **`atlas-acc-02`** (`10.10.20.82`, `reachabilityStatus: "Unreachable"`).
-- *(À actualiser si besoin avec le relevé exact obtenu sur votre sandbox Catalyst Center Always-On lors de votre capture Postman.)*
+- Sur la sandbox **Catalyst Center Always-On** réelle (`https://sandboxdnac.cisco.com`, relevé du 29/12/2026) : le campus compte **4 équipements** (`sw1` `10.10.20.175`, `sw2` `10.10.20.176`, `sw3` `10.10.20.177`, `sw4` `10.10.20.178`, modèle `C9KV-UADP-8P`, version `17.12.1prd9`) et **0 équipement injoignable** (tous sont `Reachable`).
+- En mode **Plan B** (`planb/dnac_network_device.json`) : le jeu simulé compte **5 équipements**, dont **1 injoignable** : **`atlas-acc-02`** (`10.10.20.82`, `reachabilityStatus: "Unreachable"`).
 
 ### 4. Quel code renvoie la requête sans jeton, et que signifie-t-il ?
 
@@ -47,21 +47,20 @@ Trois champs d'un équipement :
 Requête : **« 2. Lister les équipements »** (Catalyst Center)
 
 - **Méthode** : `GET`
-- **URL** : `https://<dnac_url>/dna/intent/api/v1/network-device`
+- **URL** : `https://sandboxdnac.cisco.com/dna/intent/api/v1/network-device`
 - **En-têtes envoyés** :
   - `X-Auth-Token: <jeton JWT obtenu à l'étape 1>`
   - `Accept: application/json`
 - **Code de retour** : `200 OK`
-- **Corps de la réponse (extrait JSON)** :
+- **Corps de la réponse (extrait JSON réel de la sandbox)** :
   ```json
   {
     "response": [
       {
-        "id": "6d0c3f2e-0000-4000-8000-000000000001",
-        "hostname": "atlas-core-01",
-        "managementIpAddress": "10.10.20.80",
-        "platformId": "C9300-24U",
-        "softwareVersion": "17.9.4a",
+        "hostname": "sw1",
+        "managementIpAddress": "10.10.20.175",
+        "platformId": "C9KV-UADP-8P",
+        "softwareVersion": "17.12.1prd9",
         "reachabilityStatus": "Reachable"
       }
     ],
