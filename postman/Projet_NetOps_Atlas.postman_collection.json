@@ -608,7 +608,7 @@
   "variable": [
     {
       "key": "etudiant",
-      "value": "E07"
+      "value": "E56"
     },
     {
       "key": "dnac_url",
@@ -648,11 +648,11 @@
     },
     {
       "key": "loopback",
-      "value": "Loopback107"
+      "value": "Loopback156"
     },
     {
       "key": "loopback_ip",
-      "value": "10.100.7.1"
+      "value": "10.100.56.1"
     },
     {
       "key": "apic_url",
@@ -668,11 +668,11 @@
     },
     {
       "key": "tenant",
-      "value": "Atlas-E07"
+      "value": "Atlas-E56"
     },
     {
       "key": "tenant_subnet",
-      "value": "10.107.1.1/24"
+      "value": "10.156.1.1/24"
     }
   ]
 }
