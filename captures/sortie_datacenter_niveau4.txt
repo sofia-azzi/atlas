@@ -1,0 +1,12 @@
+﻿$ python datacenter.py supprimer
+Atlas-E07 : supprimé (HTTP 200, plan B)
+
+$ python datacenter.py deployer
+Atlas-E07 : déployé (HTTP 200, plan B)
+
+$ python datacenter.py verifier
+  EPG           db
+  EPG           web
+  Bridge domain bd-boutique
+  VRF           vrf-prod
+  Contrat       web-vers-db
