@@ -1,0 +1,8 @@
+﻿$ python routeur.py creer
+Loopback107 : déjà présente (HTTP 204, plan B)
+
+$ python routeur.py verifier
+Vérification : Loopback107 10.100.7.1/255.255.255.255 « Projet Atlas - etudiant E07 »
+
+$ python routeur.py supprimer
+Loopback107 : supprimée (HTTP 204, plan B)
