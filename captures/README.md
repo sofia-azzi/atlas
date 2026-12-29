@@ -14,6 +14,9 @@
   - `rapport_sante_live.md` : rapport généré sur la sandbox Catalyst Center réelle (score 100/100)
   - `rapport_sante_seuil_100.md` : second rapport avec seuil à 100 faisant apparaître l'alerte de score (score 75 < 100)
 - **Niveau 3 (`routeur.py`)** :
+  - `niveau3_cat8000v_reservation.png` : capture de la réservation active Catalyst 8000v Always On (`devnetsandboxiosxec8k.cisco.com`, mot de passe masqué)
   - `sortie_routeur_niveau3.txt` : sortie `lire`, `creer`, `verifier`, `netconf` et `supprimer` pour `Loopback156` en mode Plan B (panne de `devnetsandboxiosxec8k.cisco.com` documentée dans `README.md`)
 - **Niveau 4 (`datacenter.py` — Cisco ACI live)** :
   - `sortie_datacenter_niveau4.txt` : exécution réelle sur `sandboxapicdc.cisco.com` (`lister`, `deployer` `Atlas-E56` en un seul POST, 2e `deployer` idempotent, `supprimer`, `deployer`, `verifier` des 5 objets ACI, puis nettoyage final)
+  - `niveau4_apic_interface.png` : capture de l'interface web de l'APIC (`https://sandboxapicdc.cisco.com`)
+  - `niveau4_apic_timeout.png` : preuve visuelle du `ERR_CONNECTION_TIMED_OUT` survenu sur `sandboxapicdc.cisco.com` lors de la navigation ultérieure (documenté dans `README.md`)
