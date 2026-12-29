@@ -6,8 +6,10 @@
   - `niveau0_erreur_401.jpg` : capture Postman de la requête sans jeton renvoyant HTTP 401 (`Unauthorized`)
   - `niveau0_requetes_live.txt` : trace complète des 3 requêtes HTTP live
 - **Niveau 1 (`inventaire.py` — Catalyst Center live)** :
-  - `niveau1_inventaire_live.txt` : exécution live sur `sandboxdnac.cisco.com` (4 équipements `sw1`–`sw4` + export `inventaire.csv`)
-  - `niveau1_erreur_401_live.txt` : message d'erreur clair sans trace Python avec un faux mot de passe dans `.env`
+  - `niveau1_inventaire_et_401.png` : capture d'écran du terminal montrant l'exécution live (`sw1`–`sw4` + `inventaire.csv`) et le message d'erreur clair `401` avec un faux mot de passe
+  - `niveau1_inventaire_live.txt` : sortie texte live sur `sandboxdnac.cisco.com`
+  - `niveau1_erreur_401_live.txt` : sortie texte de l'erreur `401` sans trace Python
+  - `inventaire_live_csv.txt` : copie texte du fichier `inventaire.csv` généré (racine Git gardée propre)
 - **Niveau 2 (`sante.py`)** :
   - `rapport_sante_live.md` : rapport généré sur la sandbox Catalyst Center réelle (score 100/100)
   - `rapport_sante_seuil_100.md` : second rapport avec seuil à 100 faisant apparaître l'alerte de score (score 75 < 100)
